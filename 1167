@@ -1,0 +1,52 @@
+#include <iostream>
+#include <utility>
+#include <vector>
+using namespace std;
+
+//{V, E}
+vector<pair<int, int>> edges[100001];
+int V;
+
+void DFS(int start, int& max_distance, int& curr_distance, bool* visited) {
+    visited[start] = true;
+    for (auto [V, E] : edges[start]) {
+        if (visited[V]) continue;
+        curr_distance += E;
+        DFS(V, max_distance, curr_distance, visited);
+        curr_distance -= E;
+    }
+    
+    (max_distance < curr_distance) ? max_distance = curr_distance : 0;
+    return;
+}
+
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    cin >> V;
+    for (int i = 0; i < V; ++i) {
+        int node;
+        cin >> node;
+        while (true) {
+            int A, B;
+            cin >> A;
+            if (A == -1) break;
+            cin >> B;
+            edges[node].push_back({A, B});
+        }
+    }
+    int maximum_distance;
+    for (int i = 1; i <= V; ++i) {
+        bool visited[100001] = {false};
+        int partial_maximum_distance = 0;
+        int curr_distance = 0;
+        DFS(i, partial_maximum_distance, curr_distance, visited);
+        (maximum_distance < partial_maximum_distance) ? maximum_distance = partial_maximum_distance : 0;
+    }
+
+    cout << maximum_distance;
+
+    return 0;
+}
